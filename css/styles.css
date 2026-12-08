@@ -1857,3 +1857,33 @@ body.dark .search-clear {
         grid-template-columns: 1fr
     }
 }
+
+/* ЛР13, задание 14: кнопка «Заказать» в карточке услуги */
+.service-order {
+    margin-top: 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 10rem;
+    padding: .55rem 1.2rem;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .2s, color .2s
+}
+
+.service-order:hover,
+.service-order:focus-visible {
+    background: var(--accent);
+    color: #fff
+}
+
+.service-order:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px
+}
+
+#contact-form {
+    scroll-margin-top: 6rem
+}

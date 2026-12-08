@@ -363,6 +363,16 @@ function createServiceCard(service, index) {
     card.appendChild(description);
     card.appendChild(arrow);
 
+    // ЛР13, задание 14: кнопка «Заказать». Появляется, когда у услуги есть value (задаётся в блоке ЛР13).
+    if (service.value) {
+        const orderButton = document.createElement("button");
+        orderButton.type = "button";
+        orderButton.classList.add("service-order");
+        orderButton.dataset.service = service.value; // data-service="landing" = option.value в форме
+        orderButton.textContent = "Заказать";
+        orderButton.addEventListener("click", () => orderService(orderButton.dataset.service));
+        card.appendChild(orderButton);
+    }
     return card;
 }
 
@@ -1060,3 +1070,19 @@ contactForm.addEventListener("submit", (event) => {
     updateMessageCounter(); // 0 / 500
 });
 
+
+// ===== Задание 14: связь услуг с формой =====
+// Каждой услуге даём value, совпадающее с option.value в select#contact-service, и перерисовываем карточки.
+const serviceValues = ["landing", "adaptive", "interactive", "webapp"]; // порядок как в developer.services
+developer.services.forEach((service, index) => {
+    service.value = serviceValues[index];
+});
+renderServices(developer.services); // теперь в карточках есть кнопки «Заказать»
+
+function orderService(value) { // value = «какую услугу заказали»
+    serviceSelect.value = value;  // выбираем нужный option
+    validateService();            // ошибка «Выберите услугу» сразу пропадает
+    contactForm.scrollIntoView({ behavior: "smooth", block: "start" }); // прокрутка к форме
+    nameInput.focus({ preventScroll: true }); // фокус на имя (preventScroll - не мешаем плавной прокрутке)
+}
+console.log("Задание 14: кнопок «Заказать» -", document.querySelectorAll(".service-order").length); // 4
