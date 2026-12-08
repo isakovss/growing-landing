@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Обо мне — Исаков Максат, веб-разработчик">
+    <title>Обо мне — Growing Landing</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/about.css">
+    <script src="js/about.js" defer></script>
+</head>
+<body>
+<header class="header" id="top">
+    <div class="container header-inner">
+        <a class="brand" href="index.html"><span class="brand-mark">G</span> grow<span class="brand-dot">.</span>dev</a>
+        <input class="nav-toggle" type="checkbox" id="nav-toggle">
+        <label class="burger" for="nav-toggle" aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
+        <nav class="nav" aria-label="Основная навигация">
+            <a href="index.html">Главная</a><a href="index.html#projects">Проекты</a><a class="current" href="about.html">Обо мне</a><a href="index.html#contact">Контакты</a>
+        </nav>
+        <a class="header-cta" href="index.html#contact">Связаться <span>↗</span></a>
+    </div>
+</header>
+
+<main class="container about-page">
+    <!-- Профиль: имя и данные подставляет JavaScript -->
+    <section class="profile-card" aria-labelledby="profile-title">
+        <div class="profile-text">
+            <p class="eyebrow-small">ОБО МНЕ</p>
+            <h1 id="profile-title">Моё имя</h1>
+            <p class="profile-job" id="profile-job">Моя профессия</p>
+            <ul class="profile-meta">
+                <li><span class="meta-icon">⌖</span><span id="profile-city">Город</span></li>
+                <li><span class="meta-icon">▦</span><span id="profile-age">Возраст</span></li>
+                <li><span class="meta-icon">✎</span><span id="profile-status">Статус</span></li>
+            </ul>
+            <p class="profile-about" id="profile-about">Краткое описание</p>
+        </div>
+        <video class="profile-photo" autoplay loop muted playsinline aria-label="Анимация кодера">
+            <source src="images/coder-animation.mp4" type="video/mp4">
+            <source src="images/coder-animation.webm" type="video/webm">
+        </video>
+    </section>
+
+    <!-- Задание №1: уровень разработчика -->
+    <section class="about-block block-level" aria-labelledby="level-title">
+        <div class="block-head"><h2 id="level-title">Мой уровень разработчика</h2><span>Уровень по количеству проектов, возраст и статус Junior</span></div>
+        <div class="result-grid">
+            <div class="result-item"><small>Количество проектов</small><strong id="level-projects">—</strong></div>
+            <div class="result-item"><small>Уровень</small><strong id="level-result">—</strong></div>
+            <div class="result-item"><small>Возрастной статус</small><strong id="level-age">—</strong></div>
+            <div class="result-item"><small>Статус Junior</small><strong id="level-junior">—</strong></div>
+        </div>
+    </section>
+
+    <!-- Задание №2: доступ и скидки -->
+    <section class="about-block block-access" aria-labelledby="access-title">
+        <div class="block-head"><h2 id="access-title">Доступ и стоимость услуг</h2><span>Проверка доступа и скидка по статусу</span></div>
+        <div class="result-grid">
+            <div class="result-item"><small>Доступ</small><strong id="access-status">—</strong></div>
+            <div class="result-item"><small>Исходная цена</small><strong id="access-price">—</strong></div>
+            <div class="result-item"><small>Скидка</small><strong id="access-discount">—</strong></div>
+            <div class="result-item"><small>Итоговая стоимость</small><strong id="access-final">—</strong></div>
+        </div>
+    </section>
+
+    <!-- Задание №3: категория проекта (switch) -->
+    <section class="about-block block-category" aria-labelledby="category-title">
+        <div class="block-head"><h2 id="category-title">Выбор категории проекта</h2><span>Выберите категорию в HTML (атрибут selected) и обновите страницу</span></div>
+        <label class="select-label" for="projectType">Тип проекта:</label>
+        <select id="projectType">
+            <option value="web">Веб-сайт</option>
+            <option value="mobile">Мобильное приложение</option>
+            <option value="game" selected>Игра</option>
+            <option value="design">UX/UI дизайн</option>
+            <option value="other">Другое</option>
+        </select>
+        <div class="result-grid">
+            <div class="result-item"><small>Категория</small><strong id="category-name">—</strong></div>
+            <div class="result-item"><small>Описание</small><strong id="category-description">—</strong></div>
+            <div class="result-item"><small>Пример проекта</small><strong id="category-example">—</strong></div>
+        </div>
+    </section>
+
+    <!-- Задание №4: итоговая карточка разработчика -->
+    <section class="about-block block-card" aria-labelledby="card-title">
+        <div class="block-head"><h2 id="card-title">Итоговая карточка разработчика</h2><span>Все результаты заданий №1–3 в одном месте</span></div>
+        <div class="dev-card">
+            <div class="card-column card-person">
+                <h3>Разработчик</h3>
+                <p><span>Имя:</span> <b id="card-name">—</b></p>
+                <p><span>Возраст:</span> <b id="card-age">—</b></p>
+                <p><span>Совершеннолетие:</span> <b id="card-adult">—</b></p>
+                <p><span>Проектов:</span> <b id="card-projects">—</b></p>
+                <p><span>Уровень:</span> <b id="card-level">—</b></p>
+                <p><span>Опыт:</span> <b id="card-experience">—</b></p>
+                <p><span>Junior:</span> <b id="card-junior">—</b></p>
+            </div>
+            <div class="card-column card-project">
+                <h3>Проект</h3>
+                <p><span>Категория:</span> <b id="card-category">—</b></p>
+                <p><span>Описание:</span> <b id="card-description">—</b></p>
+                <p><span>Пример:</span> <b id="card-example">—</b></p>
+                <p><span>Статус проекта:</span> <b id="card-project-status">—</b></p>
+            </div>
+            <div class="card-column card-money">
+                <h3>Доступ и цена</h3>
+                <p><span>Доступ:</span> <b id="card-access">—</b></p>
+                <p><span>Исходная цена:</span> <b id="card-price">—</b></p>
+                <p><span>Скидка:</span> <b id="card-discount">—</b></p>
+                <p><span>Итого:</span> <b id="card-final">—</b></p>
+            </div>
+        </div>
+    </section>
+
+    <a class="back-button" href="index.html">← На главную</a>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">G</span> grow<span
+            class="brand-dot">.</span>dev</a><span>Лабораторная работа №7 · Исаков Максат, ПИ 1-26</span><a href="#top">Наверх ↑</a>
+    </div>
+</footer>
+</body>
+</html>
