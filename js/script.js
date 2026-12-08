@@ -689,6 +689,7 @@ let category = "all";      // category = «выбранная категория
 let technology = "all";    // technology = «выбранная технология»
 let sortBy = "default";    // sortBy = «вид сортировки»
 let limit = 4;             // limit = «сколько карточек показать»
+let query = "";            // ЛР13, задание 5: query = «текущий поисковый запрос»
 
 // ===== Задание 9: категории =====
 function filterProjects(projects, category = "all") { // filterProjects = «отбери по категории»
@@ -773,9 +774,11 @@ function updateEmptyState(projects) {
 }
 
 // ===== Задание 15: единое обновление =====
-// Каждый этап получает результат предыдущего: категория → технология → сортировка → вывод.
+// Каждый этап получает результат предыдущего: поиск → категория → технология → сортировка → вывод.
+// ЛР13, задание 5: первым шагом добавлен searchProjects() (функция объявлена в блоке ЛР13 ниже, hoisting).
 function updateProjects() { // updateProjects = «обнови портфолио»
-    const byCategory = filterProjects(projects, category);              // byCategory = «после категории»
+    const found = searchProjects(projects, query);                      // found = «найденные по запросу»
+    const byCategory = filterProjects(found, category);                 // byCategory = «после категории»
     const byTechnology = filterByTechnology(byCategory, technology);    // byTechnology = «после технологии»
     const sorted = sortProjects(byTechnology, sortBy);                  // sorted = «отсортированные»
     renderProjects(sorted, limit);
@@ -785,3 +788,60 @@ function updateProjects() { // updateProjects = «обнови портфоли�
 updateProjects(); // начальный вызов после подключения событий: 4 из 12
 console.log("Задание 15:", countText.textContent, "| исходный порядок сохранён:",
     projects.map((project) => project.id).join(",") === "1,2,3,4,5,6,7,8,9,10,11,12");
+
+
+// ============================================================
+// ЛАБОРАТОРНАЯ №13. Формы, RegExp, валидация, поиск. Git и GitHub
+// Продолжение лабы №12: фильтры, сортировка, счётчик и Show More сохранены.
+// Без innerHTML, таймеров, Storage, Promise, Fetch и библиотек.
+// ============================================================
+
+// ===== Задание 1: локальный репозиторий =====
+// git init → .gitignore → git add . → git commit -m "Initial Growing Landing project" (см. git log).
+
+// ===== Задание 2: поле поиска =====
+const searchInput = document.querySelector("#project-search"); // searchInput = «поле поиска»
+const searchClear = document.querySelector("#search-clear");   // searchClear = «кнопка очистки»
+
+// ===== Задания 3 и 4: поиск по названию, описанию и технологиям =====
+// Задание 3 искало только в title. В задании 4 добавили description и technologies через ||.
+function searchProjects(projects, query = "") { // query = «запрос»
+    query = query.trim().toLowerCase(); // " REACT " → "react"
+    return projects.filter((project) =>
+        project.title.toLowerCase().includes(query) ||
+        project.description.toLowerCase().includes(query) ||
+        project.technologies.some((tech) => tech.toLowerCase().includes(query)) // хотя бы одна технология
+    ); // filter возвращает новый массив, projects не меняется. Пустой запрос: includes("") = true → все проекты
+}
+console.log("Задание 3: 'coffee' →", searchProjects(projects, "coffee").map((p) => p.title)); // Coffee House
+console.log("Задание 3: 'BOOK' →", searchProjects(projects, "BOOK").map((p) => p.title));     // Book Shop
+console.log("Задание 3: 'zzz' →", searchProjects(projects, "zzz").length);                    // 0
+console.log("Задание 4: ' REACT ' →", searchProjects(projects, " REACT ").map((p) => p.title)); // только по технологии
+console.log("Задание 4: 'иссык' →", searchProjects(projects, "иссык").map((p) => p.title));    // только по описанию
+console.log("Задание 4: '' →", searchProjects(projects, "").length, "| исходный массив -", projects.length); // 12 | 12
+
+// ===== Задание 5: единое обновление проектов =====
+// Состояние query добавлено рядом с category, technology, sortBy и limit (блок ЛР12).
+// В updateProjects() первым шагом стоит searchProjects(), дальше прежние функции ЛР12:
+// поиск → filterProjects → filterByTechnology → sortProjects → renderProjects → updateCounter → updateEmptyState.
+
+searchInput.addEventListener("input", () => { // input - на каждый введённый символ
+    query = searchInput.value;
+    limit = 4; // новый запрос - снова показываем первые 4
+    updateProjects();
+});
+
+searchClear.addEventListener("click", () => {
+    searchInput.value = ""; // программное изменение value НЕ вызывает событие input,
+    query = "";             // поэтому обновляем состояние и вызываем updateProjects() вручную
+    limit = 4;
+    updateProjects();
+    searchInput.focus();
+});
+
+query = "react";
+updateProjects();
+console.log("Задание 5: 'react' →", countText.textContent); // Найдено: 2 из 12
+query = "";
+updateProjects();
+console.log("Задание 5: очистка →", countText.textContent);  // Найдено: 12 из 12 · Показано: 4

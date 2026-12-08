@@ -1672,3 +1672,67 @@ body.dark .show-more {
         padding: .6rem .8rem
     }
 }
+
+/* ============================================================
+   ЛР13. Поиск по проектам (задание 2)
+   ============================================================ */
+.project-search {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    margin-bottom: 1.2rem
+}
+
+.search-label {
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 700
+}
+
+.search-row {
+    display: flex;
+    gap: .6rem;
+    max-width: 34rem
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: .7rem;
+    padding: .8rem 1rem;
+    background: #fafaff;
+    color: var(--ink);
+    font: inherit;
+    font-size: .9rem
+}
+
+.search-clear {
+    border: 1px solid var(--border);
+    border-radius: .7rem;
+    padding: 0 1rem;
+    background: #fff;
+    color: var(--muted);
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.search-clear:hover {
+    border-color: var(--accent);
+    color: var(--accent)
+}
+
+.search-row input:focus-visible,
+.search-clear:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px
+}
+
+body.dark .search-row input,
+body.dark .search-clear {
+    background: #1c1d2e;
+    border-color: var(--border);
+    color: var(--ink)
+}

@@ -105,9 +105,18 @@
         <div class="section-heading">
             <div><p class="section-label">03 / Портфолио</p>
                 <h2>Мои <em>проекты.</em></h2></div>
-            <p class="section-intro">Карточки создаются из массива <code>projects</code> в JavaScript. Категория,
+            <p class="section-intro">Карточки создаются из массива <code>projects</code> в JavaScript. Поиск, категория,
                 технология и сортировка работают вместе.</p></div>
         <!-- ЛР12: карточек в HTML нет, их создаёт createProjectCard() из массива projects в js/script.js. -->
+        <!-- ЛР13, задание 2: поле поиска и кнопка очистки. -->
+        <div class="project-search">
+            <label class="search-label" for="project-search">Поиск по проектам</label>
+            <div class="search-row">
+                <input type="search" id="project-search" name="project-search"
+                       placeholder="Название, описание или технология" autocomplete="off">
+                <button type="button" class="search-clear" id="search-clear">Очистить</button>
+            </div>
+        </div>
         <div class="portfolio-controls">
             <div class="portfolio-filters" aria-label="Категории проектов">
                 <button type="button" class="category active" data-category="all">Все</button>
@@ -139,7 +148,7 @@
         <div class="empty-state hidden" id="empty-state">
             <span class="empty-icon" aria-hidden="true">∅</span>
             <h3>Ничего не найдено</h3>
-            <p>Нет проектов с такой категорией и технологией. Выберите «Все», чтобы снова увидеть карточки.</p>
+            <p>Нет проектов под этот запрос, категорию и технологию. Очистите поиск или выберите «Все».</p>
         </div>
         <button type="button" class="button button-outline show-more" id="show-more">Показать ещё <span>↓</span></button>
     </section>
