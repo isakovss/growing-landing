@@ -1736,3 +1736,113 @@ body.dark .search-clear {
     border-color: var(--border);
     color: var(--ink)
 }
+
+/* ============================================================
+   ЛР13. Форма обратной связи (задание 6)
+   ============================================================ */
+.contact-form {
+    gap: .9rem
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    min-width: 0
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .9rem
+}
+
+.contact-form .form-field > label {
+    margin-top: 0
+}
+
+.contact-form select {
+    border: 1px solid #57546e;
+    border-radius: .7rem;
+    padding: 1rem;
+    background: #302e49;
+    color: white;
+    font: inherit;
+    outline: none
+}
+
+.contact-form textarea {
+    resize: vertical;
+    font: inherit
+}
+
+.contact-form select:focus-visible,
+.contact-form input[type="checkbox"]:focus-visible {
+    outline: 2px solid #b6a3ff;
+    outline-offset: 2px
+}
+
+/* Состояния valid / invalid: рамка + текст ошибки (не только цвет) */
+.contact-form .invalid {
+    border-color: #ff8a8a;
+    box-shadow: 0 0 0 1px #ff8a8a
+}
+
+.contact-form .valid {
+    border-color: #6ee7a8;
+    box-shadow: 0 0 0 1px #6ee7a8
+}
+
+.field-error:not(:empty)::before {
+    content: "⚠ "
+}
+
+.field-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem
+}
+
+.char-counter {
+    margin-left: auto;
+    color: #9996b0;
+    font-size: .78rem;
+    white-space: nowrap
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    font-weight: 600 !important;
+    line-height: 1.5;
+    cursor: pointer
+}
+
+.checkbox-label input {
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: .1rem 0 0;
+    accent-color: #8b7bff
+}
+
+.checkbox-label.invalid span {
+    color: #ffaaaa
+}
+
+.contact-section p.form-feedback {
+    margin: 0;
+    color: #6ee7a8;
+    font-weight: 700
+}
+
+.contact-section p.form-feedback:empty {
+    display: none
+}
+
+@media (max-width: 34rem) {
+    .form-row {
+        grid-template-columns: 1fr
+    }
+}
