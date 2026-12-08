@@ -1827,8 +1827,19 @@ body.dark .search-clear {
     accent-color: #8b7bff
 }
 
+.contact-form .checkbox-label.invalid {
+    border: 0;
+    box-shadow: none
+}
+
 .checkbox-label.invalid span {
     color: #ffaaaa
+}
+
+.contact-form input[type="checkbox"].invalid {
+    outline: 2px solid #ff8a8a;
+    outline-offset: 1px;
+    box-shadow: none
 }
 
 .contact-section p.form-feedback {

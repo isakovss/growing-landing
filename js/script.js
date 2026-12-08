@@ -362,6 +362,7 @@ function createServiceCard(service, index) {
     card.appendChild(title);
     card.appendChild(description);
     card.appendChild(arrow);
+
     return card;
 }
 
@@ -845,3 +846,217 @@ console.log("Задание 5: 'react' →", countText.textContent); // Найд
 query = "";
 updateProjects();
 console.log("Задание 5: очистка →", countText.textContent);  // Найдено: 12 из 12 · Показано: 4
+
+
+// ===== Задание 6: форма обратной связи =====
+// Разметка в index.html: form#contact-form novalidate, 6 полей (name, email, phone, service, message, agree),
+// у каждого поля label + id + name + <small> для ошибки. Стили valid/invalid - в css/styles.css (блок ЛР13).
+const contactForm = document.querySelector("#contact-form");     // contactForm = «форма»
+const nameInput = document.querySelector("#contact-name");       // поля формы
+const emailInput = document.querySelector("#contact-email");
+const phoneInput = document.querySelector("#contact-phone");
+const serviceSelect = document.querySelector("#contact-service");
+const messageInput = document.querySelector("#contact-message");
+const agreeInput = document.querySelector("#contact-agree");
+const nameError = document.querySelector("#name-error");         // места для ошибок
+const emailError = document.querySelector("#email-error");
+const phoneError = document.querySelector("#phone-error");
+const serviceError = document.querySelector("#service-error");
+const messageError = document.querySelector("#message-error");
+const agreeError = document.querySelector("#agree-error");
+const messageCounter = document.querySelector("#message-counter"); // счётчик 0 / 500
+const formFeedback = document.querySelector("#form-feedback");     // сообщение об успехе
+console.log("Задание 6: полей с name -", contactForm.querySelectorAll("[name]").length, "| novalidate -", contactForm.noValidate); // 6 | true
+
+// ===== Регулярные выражения (теория, раздел 02) =====
+// Без флага g: test() с g запоминает lastIndex, и повторная проверка может дать другой результат.
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u; // буквы любого алфавита (флаг u), слова через пробел или дефис
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;  // что-то@что-то.что-то, без пробелов и лишних @
+const phoneRe = /^\+996\d{9}$/;                // +996 и ровно 9 цифр
+
+// Общая функция вывода результата проверки. Возвращает true, если ошибки нет.
+function showResult(input, error, message) { // message = «текст ошибки», "" = ошибки нет
+    error.textContent = message;                                 // textContent, не innerHTML
+    input.classList.toggle("invalid", message !== "");           // красная рамка
+    input.classList.toggle("valid", message === "");             // зелёная рамка
+    input.setAttribute("aria-invalid", String(message !== "")); // для скринридера
+    return message === "";
+}
+
+// Снять стили и ошибки (нужно после reset(): он очищает значения, но не наши классы и тексты).
+function clearResult(input, error) {
+    error.textContent = "";
+    input.classList.remove("invalid", "valid");
+    input.removeAttribute("aria-invalid");
+}
+
+// ===== Задание 8: валидация имени =====
+function validateName() {
+    const name = nameInput.value.trim(); // trim() убирает пробелы по краям: "  Анна " → "Анна"
+    let message = "";
+    if (name === "") {
+        message = "Введите имя";
+    } else if (name.length < 2 || name.length > 50) {
+        message = "Имя должно быть от 2 до 50 символов";
+    } else if (!nameRe.test(name)) {
+        message = "Только буквы, пробел или дефис (например, Анна-Мария)";
+    }
+    return showResult(nameInput, nameError, message);
+}
+// Проверка регулярки на примерах из методички:
+console.log("Задание 8:", ["Өмүрбек", "Анна-Мария", "А", "Айбек123", ""].map((name) =>
+    name + " → " + (name.length >= 2 && name.length <= 50 && nameRe.test(name))).join(" | "));
+
+// ===== Задание 9: валидация email =====
+function validateEmail() {
+    const email = emailInput.value.trim();
+    let message = "";
+    if (email === "") {
+        message = "Введите email";
+    } else if (!emailRe.test(email)) {
+        message = "Введите корректный email, например student@example.com";
+    }
+    return showResult(emailInput, emailError, message);
+}
+console.log("Задание 9:", ["student@example.com", "student@", "student.example.com"].map((email) =>
+    email + " → " + emailRe.test(email)).join(" | ")); // true | false | false
+
+// ===== Задание 10: валидация телефона =====
+function validatePhone() {
+    // Убираем пробелы, скобки и дефисы: "+996 (700) 123-456" → "+996700123456"
+    const phone = phoneInput.value.trim().replace(/[\s()-]/g, "");
+    let message = "";
+    if (phone === "") {
+        message = "Введите телефон";
+    } else if (!phoneRe.test(phone)) {
+        message = "Формат: +996 (700) 123-456, после +996 ровно 9 цифр";
+    }
+    return showResult(phoneInput, phoneError, message);
+}
+console.log("Задание 10:", ["+996 (700) 123-456", "+996 (700) 123", "+7 (700) 123-456"].map((phone) =>
+    phone + " → " + phoneRe.test(phone.replace(/[\s()-]/g, ""))).join(" | ")); // true | false | false
+
+// ===== Задание 11: маска телефона =====
+// Маска только помогает вводить номер красиво. Правильность всё равно проверяет validatePhone().
+function formatPhone(value) { // value = «что сейчас в поле», возвращает отформатированную строку
+    let digits = value.replace(/\D/g, ""); // \D - всё, что не цифра: оставляем только цифры
+    const hasPlus = value.trim().startsWith("+"); // hasPlus = «номер начинается с +»
+    // Пользователь печатает сам код: "+", "+9", "+99", "+996" - пока не трогаем, иначе "+" пропадёт.
+    if (hasPlus && "996".startsWith(digits)) {
+        return "+" + digits;
+    }
+    // Если номер начинается с кода страны (вставили "+996 700..." или "996700..."), отрезаем 996,
+    // иначе код задвоится: +996 (996) ...
+    if (digits.startsWith("996") && (hasPlus || digits.length > 9)) {
+        digits = digits.slice(3);
+    }
+    // Местный формат с нулём: 0555 123 456 → 555 123 456
+    if (!hasPlus && digits.startsWith("0")) {
+        digits = digits.slice(1);
+    }
+    digits = digits.slice(0, 9); // национальная часть - максимум 9 цифр
+    let result = digits ? `+996 (${digits.slice(0, 3)}` : ""; // пусто - поле очищено
+    if (digits.length > 3) result += `) ${digits.slice(3, 6)}`;
+    if (digits.length > 6) result += `-${digits.slice(6, 9)}`;
+    return result;
+}
+phoneInput.addEventListener("input", (event) => {
+    // Backspace на разделителе: браузер удалил ")" или "-", а цифры остались те же,
+    // и маска сразу вернула бы символ обратно. Поэтому при удалении вместе с ним убираем последнюю цифру.
+    const isDelete = event.inputType && event.inputType.startsWith("delete");
+    const before = phoneInput.value;
+    let formatted = formatPhone(before);
+    if (isDelete && formatted.length > before.length) {
+        const digits = formatted.replace(/\D/g, "").slice(3); // цифры без 996
+        formatted = formatPhone(digits.slice(0, -1));
+    }
+    // Стёрли все цифры после кода ("+996 (") - очищаем поле целиком, чтобы не стирать код по одной цифре.
+    if (isDelete && formatted.replace(/\D/g, "").length <= 3) {
+        formatted = "";
+    }
+    phoneInput.value = formatted;
+    if (phoneInput.classList.contains("invalid")) validatePhone(); // ошибка исчезает, как только номер исправлен
+});
+console.log("Задание 11:", ["700123456", "+996700123456", "+99", "+996 (700) 123-456", "70012", ""].map((value) =>
+    JSON.stringify(value) + " → " + JSON.stringify(formatPhone(value))).join(" | "));
+
+// ===== Задание 12: остальные поля =====
+function validateService() {
+    const message = serviceSelect.value === "" ? "Выберите услугу" : ""; // пустой option имеет value=""
+    return showResult(serviceSelect, serviceError, message);
+}
+
+function validateMessage() {
+    const length = messageInput.value.trim().length;
+    let message = "";
+    if (length === 0) {
+        message = "Напишите сообщение";
+    } else if (length < 10) {
+        message = "Минимум 10 символов, сейчас " + length;
+    } else if (length > 500) {
+        message = "Максимум 500 символов";
+    }
+    return showResult(messageInput, messageError, message);
+}
+
+function validateAgreement() {
+    // У checkbox важно не value, а checked: true - отмечен, false - нет
+    const message = agreeInput.checked ? "" : "Нужно согласие на обработку данных";
+    showResult(agreeInput, agreeError, message);
+    agreeInput.closest(".checkbox-label").classList.toggle("invalid", message !== "");
+    return message === "";
+}
+
+function updateMessageCounter() {
+    messageCounter.textContent = messageInput.value.length + " / 500"; // фактическая длина, maxlength не даст > 500
+}
+messageInput.addEventListener("input", () => {
+    updateMessageCounter();
+    if (messageInput.classList.contains("invalid")) validateMessage();
+});
+
+// Повторная проверка поля, когда пользователь его исправляет:
+// blur - ушёл из поля, change - подтвердил выбор в select или checkbox.
+nameInput.addEventListener("blur", validateName);
+emailInput.addEventListener("blur", validateEmail);
+phoneInput.addEventListener("blur", validatePhone);
+serviceSelect.addEventListener("change", validateService);
+agreeInput.addEventListener("change", validateAgreement);
+nameInput.addEventListener("input", () => { if (nameInput.classList.contains("invalid")) validateName(); });
+emailInput.addEventListener("input", () => { if (emailInput.classList.contains("invalid")) validateEmail(); });
+
+// ===== Задания 7 и 13: один обработчик submit =====
+contactForm.addEventListener("submit", (event) => {
+    event.preventDefault(); // задание 7: без перезагрузки страницы и без отправки на сервер
+
+    // Задание 13: вызываем все 6 проверок ОТДЕЛЬНО, потом объединяем.
+    // Если написать validateName() && validateEmail() && ..., то && остановится на первой ошибке
+    // и остальные поля не покажут свои ошибки. А нужно, чтобы все ошибки были видны сразу.
+    const a = validateName(), b = validateEmail();
+    const c = validatePhone(), e = validateService();
+    const f = validateMessage(), g = validateAgreement();
+    formFeedback.textContent = "";
+    if (!(a && b && c && e && f && g)) {
+        contactForm.querySelector(".invalid").focus(); // фокус на первое неправильное поле, форму не очищаем
+        return;
+    }
+
+    // Задание 7: FormData собирает пары name → value. Непомеченный checkbox в FormData не попадает.
+    const formData = new FormData(contactForm);
+    console.log("Задание 7: get('name') →", formData.get("name"));
+    console.log("Задание 7: entries →", [...formData.entries()]);
+    const data = Object.fromEntries(formData); // пары → объект {name, email, phone, service, message, agree}
+    console.log("Задание 7: данные формы →", data);
+
+    // Задание 13: локальное подтверждение вместо отправки на сервер
+    const serviceName = serviceSelect.options[serviceSelect.selectedIndex].textContent;
+    formFeedback.textContent = `Спасибо, ${data.name.trim()}! Заявка на «${serviceName}» принята (локально, без сервера).`;
+
+    contactForm.reset(); // reset() очищает значения, но не наши классы, ошибки и счётчик
+    [[nameInput, nameError], [emailInput, emailError], [phoneInput, phoneError],
+        [serviceSelect, serviceError], [messageInput, messageError], [agreeInput, agreeError]]
+        .forEach(([input, error]) => clearResult(input, error));
+    agreeInput.closest(".checkbox-label").classList.remove("invalid");
+    updateMessageCounter(); // 0 / 500
+});
+
