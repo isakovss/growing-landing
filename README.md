@@ -6,7 +6,7 @@
 
 ## Запуск
 
-1. Скачать репозиторий: `git clone <ссылка на репозиторий>` (или Code → Download ZIP).
+1. Скачать репозиторий: `git clone https://github.com/isakovss/growing-landing.git` (или Code → Download ZIP).
 2. Открыть `index.html` в браузере. Сервер и установка пакетов не нужны.
 3. F12 → Console: там выводятся проверки по заданиям.
 
