@@ -955,6 +955,11 @@ function formatPhone(value) { // value = «что сейчас в поле», в
     if (hasPlus && "996".startsWith(digits)) {
         return "+" + digits;
     }
+    // Начали с "+", но код не 996 (например +7): маску не применяем, иначе +7 700... превратится
+    // в кыргызский номер. Оставляем как ввели, а validatePhone() покажет ошибку «другой код».
+    if (hasPlus && !digits.startsWith("996")) {
+        return "+" + digits.slice(0, 12);
+    }
     // Если номер начинается с кода страны (вставили "+996 700..." или "996700..."), отрезаем 996,
     // иначе код задвоится: +996 (996) ...
     if (digits.startsWith("996") && (hasPlus || digits.length > 9)) {
