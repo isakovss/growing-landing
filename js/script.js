@@ -1091,3 +1091,23 @@ function orderService(value) { // value = «какую услугу заказа
     nameInput.focus({ preventScroll: true }); // фокус на имя (preventScroll - не мешаем плавной прокрутке)
 }
 console.log("Задание 14: кнопок «Заказать» -", document.querySelectorAll(".service-order").length); // 4
+
+// ===== Приветствие: поле «Введите имя» + кнопка «Поздороваться» =====
+const visitorInput = document.querySelector("#visitor-name");
+const greetButton = document.querySelector("#greet-button");
+const greetingMessage = document.querySelector("#greeting-message");
+
+function greetVisitor() {
+    const visitorName = visitorInput.value.trim(); // убираем пробелы по краям
+    if (visitorName === "") {
+        greetingMessage.textContent = "Сначала введите имя 🙂";
+        visitorInput.focus();
+        return;
+    }
+    greetingMessage.textContent = "Привет, " + visitorName + "! Рад знакомству 👋";
+}
+
+greetButton.addEventListener("click", greetVisitor);
+visitorInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") greetVisitor(); // Enter работает как кнопка
+});

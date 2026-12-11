@@ -225,18 +225,18 @@
         </div>
     </section>
 
-    <!-- Лекция №12: функции, параметры и return. Кнопка станет активной после JS-лабораторной. -->
+    <!-- Лекция №12: функции, параметры и return. Кнопку обрабатывает greetVisitor() в js/script.js. -->
     <section class="section container greeting-section" id="greeting-section">
         <div class="greeting-card">
             <div><p class="section-label">07 / Приветствие</p>
                 <h2>Давайте <em>знакомиться.</em></h2>
                 <p id="greeting-message" aria-live="polite">Привет, будущий разработчик! 👋</p></div>
             <div class="greeting-input"><label for="visitor-name">Как вас зовут?</label>
-                <div><input id="visitor-name" type="text" placeholder="Введите имя" disabled>
-                    <button type="button" id="greet-button" class="button button-primary" disabled>Поздороваться ↗
-                    </button>
+                <div><input id="visitor-name" name="visitor-name" type="text" placeholder="Введите ваше имя"
+                           autocomplete="off" maxlength="30">
+                    <button type="button" id="greet-button" class="button button-primary">Поздороваться ↗</button>
                 </div>
-                <small>Активируем с помощью функций на лекции №12.</small></div>
+                <small>Введите имя и нажмите «Поздороваться» или Enter.</small></div>
         </div>
     </section>
 
