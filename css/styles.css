@@ -1887,3 +1887,118 @@ body.dark .search-clear {
 #contact-form {
     scroll-margin-top: 6rem
 }
+
+/* ===== ЛР14 ===== */
+
+/* Задание 7: сердечко поверх превью карточки */
+.portfolio-card {
+    position: relative
+}
+
+.favorite-btn {
+    position: absolute;
+    top: .75rem;
+    right: .75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #ffffffe6;
+    color: #e11d48;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform .2s
+}
+
+.favorite-btn:hover {
+    transform: scale(1.1)
+}
+
+.favorite-btn:focus-visible,
+.favorites-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px
+}
+
+/* Задание 8: кнопка «Избранное» в ряду категорий */
+.favorites-toggle {
+    border: 1px solid #fecdd3;
+    background: #fff1f2;
+    color: #e11d48;
+    border-radius: 10rem;
+    padding: .7rem 1.1rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, color .2s
+}
+
+.favorites-toggle.active {
+    background: #e11d48;
+    border-color: #e11d48;
+    color: #fff
+}
+
+body.dark .favorites-toggle:not(.active) {
+    background: #2a1820;
+    border-color: #5b2333
+}
+
+body.dark .favorite-btn {
+    background: #1c1d2ee6
+}
+
+/* Задание 14: состояния формы. Фон раздела тёмный, поэтому цвета светлые */
+[hidden] {
+    display: none !important
+}
+
+.form-status {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-weight: 700
+}
+
+.spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid #c7d2fe;
+    border-top-color: #7c3aed;
+    border-radius: 50%;
+    animation: spin 1s linear infinite
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.form-status.loading {
+    color: #c4b5fd
+}
+
+.form-status.success {
+    color: #6ee7a8
+}
+
+.form-status.error {
+    color: #ff8a8a
+}
+
+.form-status.success::before {
+    content: "✓"
+}
+
+.form-status.error::before {
+    content: "✕"
+}
+
+#send-btn:disabled,
+.contact-form :disabled {
+    opacity: .6;
+    cursor: not-allowed
+}

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Учебный проект Growing Landing — портфолио веб-разработчика">
+    <link rel="icon" href="data:,">
     <title>Growing Landing — портфолио</title>
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/script.js" defer></script>
@@ -123,6 +124,8 @@
                 <button type="button" class="category" data-category="landing">Лендинги</button>
                 <button type="button" class="category" data-category="shop">Магазины</button>
                 <button type="button" class="category" data-category="app">Приложения</button>
+                <!-- ЛР14, задание 8: режим «только избранное» и счётчик избранных -->
+                <button type="button" class="favorites-toggle" id="favorites-toggle" aria-pressed="false">♡ Избранное (0)</button>
             </div>
             <div class="portfolio-selects">
                 <label class="select-field" for="tech"><span>Технология</span>
@@ -205,7 +208,9 @@
             <div class="section-heading">
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
-                <p class="section-intro">Учебные (вымышленные) отзывы. Листайте стрелками ← →.</p></div>
+                <p class="section-intro">Учебные (вымышленные) отзывы. Меняются сами каждые 5 секунд, при наведении - пауза.</p></div>
+            <!-- ЛР14, задание 10: при наведении на .reviews-slider автопрокрутка останавливается -->
+            <div class="reviews-slider">
             <div class="review-card" id="review-card">
                 <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
                 <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
@@ -221,6 +226,7 @@
                     <button type="button" id="prev-review" class="slider-prev" aria-label="Предыдущий отзыв">←</button>
                     <button type="button" id="next-review" class="slider-next" aria-label="Следующий отзыв">→</button>
                 </div>
+            </div>
             </div>
         </div>
     </section>
@@ -296,16 +302,20 @@
                     </label>
                     <small class="field-error" id="agree-error" aria-live="polite"></small>
                 </div>
-                <button class="button button-primary" type="submit">Отправить сообщение ↗</button>
-                <p class="form-note">Используйте только тестовые данные. Реальные персональные данные не вводите.</p>
-                <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+                <!-- ЛР14, задание 14: статус отправки (Loading, Success, Error) -->
+                <div class="form-status" id="form-status" role="status" hidden>
+                    <span class="spinner" hidden></span><span id="status-text"></span>
+                </div>
+                <button class="button button-primary" id="send-btn" type="submit">Отправить сообщение ↗</button>
+                <p class="form-note">Используйте только тестовые данные. Реальные персональные данные не вводите.
+                    Отправка имитируется (2 секунды), на сервер ничего не уходит.</p>
             </form>
         </div>
     </section>
 </main>
 <footer class="footer">
     <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> grow<span
-            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing · <span id="visits">Загрузок в этой вкладке: 1</span></span><a href="#top">Наверх ↑</a>
     </div>
 </footer>
 </body>

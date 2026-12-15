@@ -427,16 +427,9 @@ console.log("Задание 1:",
 const themeBtn = document.querySelector(".theme-toggle"); // themeBtn = «кнопка темы»
 console.log("Задание 2:", themeBtn); // если бы селектор был неверный — здесь был бы null
 
-// ===== Задание 3: реакция на click =====
-themeBtn.addEventListener("click", (event) => { // event = «событие»: записка о клике
-    console.log("Задание 3:", event.type, event.target);
-
-    // ===== Задание 4: переключаем тему =====
-    document.body.classList.toggle("dark"); // нет класса — добавит, есть — уберёт
-
-    updateThemeButton(); // задание 5: функция объявлена ниже — это работает благодаря hoisting
-    console.log("Задание 5: aria-pressed =", themeBtn.getAttribute("aria-pressed"));
-});
+// ===== Задания 3-4: реакция на click и переключение темы =====
+// ЛР14, задание 3: прежний обработчик click заменён новым с localStorage (см. блок ЛР14 в конце файла),
+// чтобы не было двух обработчиков: два toggle подряд вернули бы тему обратно.
 
 // ===== Задание 5: иконка и aria-атрибуты =====
 // Function Declaration поднимается (hoisting), поэтому обработчик выше может её вызывать.
@@ -586,6 +579,12 @@ console.log("Задание 1: проектов -", projects.length); // 12
 // Подписи категорий для карточек: landing → «Лендинг».
 const categoryNames = { landing: "Лендинг", shop: "Магазин", app: "Приложение" }; // categoryNames = «названия категорий»
 
+// ЛР14, задание 7: избранное объявлено здесь, а не в блоке ЛР14, потому что карточки рисуются уже ниже
+// (renderProjects в ЛР12). Если объявить let позже, будет ReferenceError (временная мёртвая зона).
+// Функция readJSON() объявлена в блоке ЛР14 - Function Declaration поднимается (hoisting).
+let favorites = readJSON("favorites", []); // favorites = «избранное»: храним только id проектов, например [1, 5]
+let onlyFavorites = false;                 // onlyFavorites = «показывать только избранное»
+
 // ===== Задание 2: HTML-структура =====
 // Разметка раздела в index.html, карточек там нет. Находим элементы один раз.
 const categoryButtons = document.querySelectorAll(".category"); // categoryButtons = «кнопки категорий» (4 шт.)
@@ -675,6 +674,17 @@ function createProjectCard(project) { // createProjectCard = «создай ка
     body.appendChild(meta);
     card.appendChild(image);
     card.appendChild(body);
+
+    // ЛР14, задание 7: кнопка-сердечко. Хранится только id проекта, а не вся карточка.
+    const isFavorite = favorites.includes(project.id); // isFavorite = «в избранном?»
+    const heart = document.createElement("button");   // heart = «сердечко»
+    heart.type = "button";                             // type=button: не отправляет форму
+    heart.classList.add("favorite-btn");
+    heart.textContent = isFavorite ? "♥" : "♡";
+    heart.setAttribute("aria-pressed", String(isFavorite));
+    heart.setAttribute("aria-label", "Избранное: " + project.title);
+    heart.addEventListener("click", () => toggleFavorite(project.id));
+    card.appendChild(heart);
     return card; // возвращаем готовый DOM-элемент, на страницу его добавит renderProjects()
 }
 console.log("Задание 7:", createProjectCard(projects[0]).tagName, "| тегов -",
@@ -715,6 +725,7 @@ categoryButtons.forEach((button) => {
         button.classList.add("active");
         category = button.dataset.category; // data-category="shop" → "shop"
         limit = 4;                          // при смене фильтра лимит сбрасывается
+        saveFilters();                      // ЛР14, задание 4: сохраняем фильтры
         updateProjects();
     });
 });
@@ -730,6 +741,7 @@ function filterByTechnology(projects, technology = "all") { // filterByTechnolog
 techSelect.addEventListener("change", () => {
     technology = techSelect.value; // value = выбранный option
     limit = 4;
+    saveFilters(); // ЛР14, задание 4
     updateProjects();
 });
 console.log("Задание 10: React -", filterByTechnology(projects, "React").length,
@@ -752,6 +764,7 @@ function sortProjects(projects, sortBy = "default") { // sortProjects = «отс
 sortSelect.addEventListener("change", () => {
     sortBy = sortSelect.value;
     limit = 4;
+    saveFilters(); // ЛР14, задание 4
     updateProjects();
 });
 const byYear = sortProjects(projects, "year"); // byYear = «по году»
@@ -791,7 +804,8 @@ function updateProjects() { // updateProjects = «обнови портфоли�
     const found = searchProjects(projects, query);                      // found = «найденные по запросу»
     const byCategory = filterProjects(found, category);                 // byCategory = «после категории»
     const byTechnology = filterByTechnology(byCategory, technology);    // byTechnology = «после технологии»
-    const sorted = sortProjects(byTechnology, sortBy);                  // sorted = «отсортированные»
+    const byFavorites = filterFavorites(byTechnology);                  // ЛР14, задание 8: «только избранное»
+    const sorted = sortProjects(byFavorites, sortBy);                  // sorted = «отсортированные»
     renderProjects(sorted, limit);
     updateCounter(sorted.length);
     updateEmptyState(sorted);
@@ -836,11 +850,7 @@ console.log("Задание 4: '' →", searchProjects(projects, "").length, "| 
 // В updateProjects() первым шагом стоит searchProjects(), дальше прежние функции ЛР12:
 // поиск → filterProjects → filterByTechnology → sortProjects → renderProjects → updateCounter → updateEmptyState.
 
-searchInput.addEventListener("input", () => { // input - на каждый введённый символ
-    query = searchInput.value;
-    limit = 4; // новый запрос - снова показываем первые 4
-    updateProjects();
-});
+// ЛР14, задание 11: прежний обработчик input заменён на вариант с Debounce (см. блок ЛР14).
 
 searchClear.addEventListener("click", () => {
     searchInput.value = ""; // программное изменение value НЕ вызывает событие input,
@@ -875,7 +885,7 @@ const serviceError = document.querySelector("#service-error");
 const messageError = document.querySelector("#message-error");
 const agreeError = document.querySelector("#agree-error");
 const messageCounter = document.querySelector("#message-counter"); // счётчик 0 / 500
-const formFeedback = document.querySelector("#form-feedback");     // сообщение об успехе
+// ЛР14, задание 14: #form-feedback заменён блоком #form-status (Loading, Success, Error)
 console.log("Задание 6: полей с name -", contactForm.querySelectorAll("[name]").length, "| novalidate -", contactForm.noValidate); // 6 | true
 
 // ===== Регулярные выражения (теория, раздел 02) =====
@@ -1040,40 +1050,17 @@ agreeInput.addEventListener("change", validateAgreement);
 nameInput.addEventListener("input", () => { if (nameInput.classList.contains("invalid")) validateName(); });
 emailInput.addEventListener("input", () => { if (emailInput.classList.contains("invalid")) validateEmail(); });
 
-// ===== Задания 7 и 13: один обработчик submit =====
-contactForm.addEventListener("submit", (event) => {
-    event.preventDefault(); // задание 7: без перезагрузки страницы и без отправки на сервер
+// ===== Задания 7 и 13: обработчик submit =====
+// ЛР14, задание 13: прежний обработчик submit заменён асинхронным (см. блок ЛР14).
+// Шесть проверок, FormData и Object.fromEntries() остались, добавились Promise и состояния формы.
 
-    // Задание 13: вызываем все 6 проверок ОТДЕЛЬНО, потом объединяем.
-    // Если написать validateName() && validateEmail() && ..., то && остановится на первой ошибке
-    // и остальные поля не покажут свои ошибки. А нужно, чтобы все ошибки были видны сразу.
-    const a = validateName(), b = validateEmail();
-    const c = validatePhone(), e = validateService();
-    const f = validateMessage(), g = validateAgreement();
-    formFeedback.textContent = "";
-    if (!(a && b && c && e && f && g)) {
-        contactForm.querySelector(".invalid").focus(); // фокус на первое неправильное поле, форму не очищаем
-        return;
-    }
-
-    // Задание 7: FormData собирает пары name → value. Непомеченный checkbox в FormData не попадает.
-    const formData = new FormData(contactForm);
-    console.log("Задание 7: get('name') →", formData.get("name"));
-    console.log("Задание 7: entries →", [...formData.entries()]);
-    const data = Object.fromEntries(formData); // пары → объект {name, email, phone, service, message, agree}
-    console.log("Задание 7: данные формы →", data);
-
-    // Задание 13: локальное подтверждение вместо отправки на сервер
-    const serviceName = serviceSelect.options[serviceSelect.selectedIndex].textContent;
-    formFeedback.textContent = `Спасибо, ${data.name.trim()}! Заявка на «${serviceName}» принята (локально, без сервера).`;
-
-    contactForm.reset(); // reset() очищает значения, но не наши классы, ошибки и счётчик
+// Снять ошибки и рамки со всех полей (вынесено из старого обработчика, нужно после reset()).
+function clearValidation() {
     [[nameInput, nameError], [emailInput, emailError], [phoneInput, phoneError],
         [serviceSelect, serviceError], [messageInput, messageError], [agreeInput, agreeError]]
         .forEach(([input, error]) => clearResult(input, error));
     agreeInput.closest(".checkbox-label").classList.remove("invalid");
-    updateMessageCounter(); // 0 / 500
-});
+}
 
 
 // ===== Задание 14: связь услуг с формой =====
@@ -1111,3 +1098,238 @@ greetButton.addEventListener("click", greetVisitor);
 visitorInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") greetVisitor(); // Enter работает как кнопка
 });
+
+
+// ============================================================
+// ЛАБОРАТОРНАЯ №14. JSON, Storage, таймеры и асинхронность
+// Продолжение лабы №13: дизайн и все функции сохранены.
+// Без innerHTML, Fetch, ES Modules и библиотек. Сервера нет - отправка формы только имитируется.
+// ============================================================
+
+// Чтение JSON из localStorage с запасным значением.
+// ?? подставит fallback, если ключа нет (getItem вернул null).
+// try/catch - на случай, если в хранилище лежит испорченный JSON (parse бросит SyntaxError).
+function readJSON(key, fallback) { // key = «ключ», fallback = «значение по умолчанию»
+    try {
+        return JSON.parse(localStorage.getItem(key) ?? JSON.stringify(fallback));
+    } catch (err) {
+        console.warn("ЛР14: повреждённый JSON в ключе", key, "-", err.message);
+        return fallback;
+    }
+}
+
+// ===== Задание 1: работа с JSON =====
+const jsonProjects = JSON.stringify(projects); // jsonProjects = «проекты строкой»
+const restored = JSON.parse(jsonProjects);     // restored = «восстановленный массив»
+console.log("ЛР14 Задание 1:", typeof projects, "→", typeof jsonProjects, "→", Array.isArray(restored) ? "array" : typeof restored);
+console.log("ЛР14 Задание 1: проектов было", projects.length, "| восстановлено", restored.length,
+    "| первый:", restored[0].title, "| это копия, а не тот же массив:", restored !== projects);
+console.log("ЛР14 Задание 1: начало строки JSON →", jsonProjects.slice(0, 60) + "...");
+
+// ===== Задание 2: методы localStorage =====
+// Проверяются на отдельной странице storage-test/index.html (отдельный origin: http://localhost:5501),
+// чтобы clear() не стёр настройки этого сайта.
+
+// ===== Задание 3: сохранение темы =====
+function applyTheme(dark) { // dark = «тёмная тема?» (true/false)
+    document.body.classList.toggle("dark", dark); // второй аргумент: true - добавить, false - убрать
+    updateThemeButton(); // из ЛР11: иконка ☀/☾, aria-label и aria-pressed
+}
+applyTheme(localStorage.getItem("theme") === "dark"); // при загрузке: нет ключа → null → светлая
+themeBtn.addEventListener("click", () => {
+    const dark = !document.body.classList.contains("dark"); // новое состояние - противоположное текущему
+    applyTheme(dark);
+    localStorage.setItem("theme", dark ? "dark" : "light");
+    console.log("ЛР14 Задание 3: theme =", localStorage.getItem("theme"), "| aria-pressed =", themeBtn.getAttribute("aria-pressed"));
+});
+
+// ===== Задание 4: сохранение фильтров =====
+// Три настройки в одном объекте → одна строка JSON под ключом "filters".
+function saveFilters() {
+    localStorage.setItem("filters", JSON.stringify({ category, technology, sortBy }));
+}
+// Допустимые значения берём прямо из HTML, чтобы старое или испорченное значение не сломало фильтры.
+const allowedCategories = [...categoryButtons].map((button) => button.dataset.category); // all, landing, shop, app
+const allowedTech = [...techSelect.options].map((option) => option.value);
+const allowedSort = [...sortSelect.options].map((option) => option.value);
+
+const savedFilters = readJSON("filters", {}); // savedFilters = «сохранённые фильтры»
+if (allowedCategories.includes(savedFilters.category)) category = savedFilters.category;
+if (allowedTech.includes(savedFilters.technology)) technology = savedFilters.technology;
+if (allowedSort.includes(savedFilters.sortBy)) sortBy = savedFilters.sortBy;
+// Интерфейс должен совпадать с состоянием: активная кнопка и значения select.
+categoryButtons.forEach((button) => button.classList.toggle("active", button.dataset.category === category));
+techSelect.value = technology;
+sortSelect.value = sortBy;
+console.log("ЛР14 Задание 4: восстановлено →", { category, technology, sortBy });
+
+// ===== Задание 5: черновик сообщения =====
+messageInput.value = localStorage.getItem("draft") ?? ""; // нет черновика → пустая строка, а не "null"
+updateMessageCounter(); // счётчик ЛР13 сразу показывает длину восстановленного текста
+messageInput.addEventListener("input", () => {
+    localStorage.setItem("draft", messageInput.value); // сохраняем только текст сообщения
+});
+console.log("ЛР14 Задание 5: черновик -", messageInput.value.length, "символов");
+
+// ===== Задание 6: sessionStorage =====
+// sessionStorage живёт, пока открыта вкладка: F5 его не стирает, а новая вкладка начинает с нуля.
+const visits = Number(sessionStorage.getItem("visits") ?? 0) + 1; // строку "2" превращаем в число 2
+sessionStorage.setItem("visits", String(visits));
+document.querySelector("#visits").textContent = "Загрузок в этой вкладке: " + visits;
+console.log("ЛР14 Задание 6: visits =", visits);
+
+// ===== Задание 7: избранное =====
+// Массив favorites объявлен в блоке ЛР12 (до первого рендера карточек).
+function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+        favorites = favorites.filter((item) => item !== id); // повторный клик - убираем id
+    } else {
+        favorites.push(id);
+    }
+    localStorage.setItem("favorites", JSON.stringify(favorites)); // [1, 5] → "[1,5]"
+    updateFavoritesButton();
+    updateProjects(); // карточки перерисуются с новым сердечком
+    console.log("ЛР14 Задание 7: favorites =", localStorage.getItem("favorites"));
+}
+
+// ===== Задание 8: фильтр избранного =====
+const favoritesBtn = document.querySelector("#favorites-toggle"); // favoritesBtn = «кнопка Избранное»
+function filterFavorites(items) {
+    return onlyFavorites
+        ? items.filter((project) => favorites.includes(project.id))
+        : items;
+}
+function updateFavoritesButton() {
+    favoritesBtn.textContent = (onlyFavorites ? "♥" : "♡") + " Избранное (" + favorites.length + ")";
+    favoritesBtn.classList.toggle("active", onlyFavorites);
+    favoritesBtn.setAttribute("aria-pressed", String(onlyFavorites));
+}
+favoritesBtn.addEventListener("click", () => {
+    onlyFavorites = !onlyFavorites;
+    limit = 4; // при смене режима снова первые 4
+    updateFavoritesButton();
+    updateProjects();
+});
+updateFavoritesButton();
+updateProjects(); // первый рендер уже с восстановленными фильтрами и сердечками
+console.log("ЛР14 Задание 8: избранных -", favorites.length, "|", countText.textContent);
+
+// ===== Задания 9 и 10: автоматический слайдер =====
+const slider = document.querySelector(".reviews-slider"); // slider = «блок отзывов»
+let intervalId = null; // intervalId = «номер таймера»; null - таймер не запущен
+function startSlider() {
+    if (intervalId !== null) return; // уже идёт - второй интервал не создаём
+    intervalId = setInterval(nextSlide, 5000); // передаём саму функцию, без скобок
+    console.log("ЛР14 Задание 10: слайдер запущен, intervalId =", intervalId);
+}
+function stopSlider() {
+    clearInterval(intervalId);
+    intervalId = null; // clearInterval сам переменную не обнуляет
+    console.log("ЛР14 Задание 10: слайдер остановлен");
+}
+slider.addEventListener("mouseenter", stopSlider); // навели - пауза
+slider.addEventListener("mouseleave", startSlider); // убрали курсор - снова
+startSlider(); // один интервал после начального рендера отзывов (renderSlide в ЛР11)
+startSlider(); // повторный вызов ничего не делает - проверка защиты от дубля
+
+// ===== Задание 11: Debounce =====
+function debounce(fn, delay = 300) {
+    let timerId; // сохраняется между вызовами благодаря замыканию
+    return (...args) => {             // rest: собираем все аргументы в массив
+        clearTimeout(timerId);        // отменяем прошлый таймер
+        timerId = setTimeout(() => fn(...args), delay); // spread: передаём аргументы дальше
+    };
+}
+let renderCount = 0; // renderCount = «сколько раз поиск перерисовал карточки» (для проверки)
+const delayedUpdate = debounce(() => {
+    renderCount++;
+    updateProjects();
+    console.log("ЛР14 Задание 11: рендер №" + renderCount + ", query =", JSON.stringify(query));
+}, 300); // создаём ОДИН раз, а не при каждом input
+searchInput.addEventListener("input", () => {
+    query = searchInput.value; // состояние обновляем сразу
+    limit = 4;
+    if (query === "") {
+        updateProjects(); // очистили поле - результаты сразу
+    } else {
+        delayedUpdate();  // печатают - ждём паузу 300 мс
+    }
+});
+
+// ===== Задание 12: Promise =====
+function sendForm(success = true) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => { // имитация ответа сервера через 2 секунды
+            if (success) resolve("Заявка принята!");
+            else reject(new Error("Ошибка отправки. Попробуйте ещё раз."));
+        }, 2000);
+    });
+}
+sendForm(true)
+    .then((result) => console.log("ЛР14 Задание 12: then →", result))
+    .catch((err) => console.log("ЛР14 Задание 12: catch →", err.message))
+    .finally(() => console.log("ЛР14 Задание 12: finally (true)"));
+sendForm(false)
+    .then((result) => console.log("ЛР14 Задание 12: then →", result))
+    .catch((err) => console.log("ЛР14 Задание 12: catch →", err.message))
+    .finally(() => console.log("ЛР14 Задание 12: finally (false)"));
+
+// ===== Задание 14: состояния интерфейса =====
+const formStatus = document.querySelector("#form-status");   // formStatus = «блок статуса»
+const spinner = formStatus.querySelector(".spinner");         // spinner = «крутилка»
+const statusText = document.querySelector("#status-text");    // statusText = «текст статуса»
+const sendBtn = document.querySelector("#send-btn");          // sendBtn = «кнопка Отправить»
+function setState(type, message = "") { // type: "loading" | "success" | "error"
+    formStatus.classList.remove("loading", "success", "error");
+    formStatus.classList.add(type);
+    formStatus.hidden = false;
+    spinner.hidden = type !== "loading"; // спиннер только при загрузке
+    statusText.textContent = message;
+    const isLoading = type === "loading";
+    sendBtn.disabled = isLoading;        // нельзя нажать второй раз
+    contactForm.querySelectorAll("input, select, textarea").forEach((field) => {
+        field.disabled = isLoading;      // поля тоже блокируем на время отправки
+    });
+}
+
+// ===== Задание 13: асинхронная отправка формы =====
+let sending = false; // sending = «идёт отправка»
+let testResult = null; // для защиты: в консоли testResult = true / false; null - случайно (70% успех)
+contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault(); // страница не перезагружается
+    if (sending) return;    // повторный submit во время отправки игнорируем
+
+    // Все 6 проверок ЛР13 вызываются отдельно, чтобы ошибки были видны сразу у всех полей.
+    const checks = [validateName(), validateEmail(), validatePhone(),
+        validateService(), validateMessage(), validateAgreement()];
+    if (!checks.every(Boolean)) {
+        contactForm.querySelector(".invalid").focus();
+        return;
+    }
+
+    // FormData собираем ДО блокировки: disabled-поля в FormData не попадают.
+    const data = Object.fromEntries(new FormData(contactForm));
+    console.log("ЛР14 Задание 13: данные формы (локально) →", data);
+
+    sending = true;
+    setState("loading", "Отправляем...");
+    try {
+        const result = await sendForm(testResult ?? Math.random() > 0.3); // ждём, но страница не зависает
+        contactForm.reset();
+        clearValidation();
+        localStorage.removeItem("draft"); // успех - черновик больше не нужен
+        updateMessageCounter();           // 0 / 500
+        setState("success", `${result} Спасибо, ${data.name.trim()}!`);
+        console.log("ЛР14 Задание 13: успех, draft =", localStorage.getItem("draft"));
+    } catch (err) {
+        setState("error", err.message); // данные в полях и черновик остаются
+        console.log("ЛР14 Задание 13: ошибка, draft сохранён -", localStorage.getItem("draft") !== null);
+    } finally {
+        sending = false;
+        sendBtn.disabled = false;
+        contactForm.querySelectorAll("input, select, textarea").forEach((field) => { field.disabled = false; });
+    }
+});
+
+// ===== Задание 15: итог =====
+console.log("ЛР14 Задание 15: ключи localStorage →", Object.keys(localStorage).join(", ") || "(пусто)");
