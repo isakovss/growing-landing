@@ -1,0 +1,168 @@
+[
+  {
+    "id": 1,
+    "title": "Creative Studio",
+    "description": "Лендинг дизайн-студии с крупной типографикой.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 5,
+    "year": 2025,
+    "image": "images/projects/creative-studio.svg"
+  },
+  {
+    "id": 2,
+    "title": "Coffee House",
+    "description": "Одностраничный сайт кофейни с меню и картой.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2026,
+    "image": "images/projects/coffee-house.svg"
+  },
+  {
+    "id": 3,
+    "title": "Fitness Club",
+    "description": "Лендинг спортзала с тарифами и расписанием.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 3,
+    "year": 2024,
+    "image": "images/projects/fitness-club.svg"
+  },
+  {
+    "id": 4,
+    "title": "Travel KG",
+    "description": "Туры по Кыргызстану: Иссык-Куль, Ала-Арча, Сон-Куль.",
+    "category": "landing",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 5,
+    "year": 2023,
+    "image": "images/projects/travel-kg.svg"
+  },
+  {
+    "id": 5,
+    "title": "Asya Store",
+    "description": "Магазин одежды с корзиной и карточками товаров.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 5,
+    "year": 2025,
+    "image": "images/projects/asya-store.svg"
+  },
+  {
+    "id": 6,
+    "title": "Book Shop",
+    "description": "Книжный магазин с каталогом по жанрам.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 3,
+    "year": 2023,
+    "image": "images/projects/book-shop.svg"
+  },
+  {
+    "id": 7,
+    "title": "Tech Market",
+    "description": "Магазин техники со сравнением товаров.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2026,
+    "image": "images/projects/tech-market.svg"
+  },
+  {
+    "id": 8,
+    "title": "Flower Box",
+    "description": "Доставка цветов с выбором букета.",
+    "category": "shop",
+    "technologies": [
+      "HTML",
+      "CSS"
+    ],
+    "rating": 2,
+    "year": 2024,
+    "image": "images/projects/flower-box.svg"
+  },
+  {
+    "id": 9,
+    "title": "Task Tracker",
+    "description": "Список задач с приоритетами и сроками.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React"
+    ],
+    "rating": 5,
+    "year": 2026,
+    "image": "images/projects/task-tracker.svg"
+  },
+  {
+    "id": 10,
+    "title": "Weather Now",
+    "description": "Прогноз погоды по городам.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 4,
+    "year": 2025,
+    "image": "images/projects/weather-now.svg"
+  },
+  {
+    "id": 11,
+    "title": "Quiz Game",
+    "description": "Викторина с таймером и подсчётом очков.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React"
+    ],
+    "rating": 3,
+    "year": 2024,
+    "image": "images/projects/quiz-game.svg"
+  },
+  {
+    "id": 12,
+    "title": "Budget App",
+    "description": "Учёт доходов и расходов за месяц.",
+    "category": "app",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "rating": 1,
+    "year": 2023,
+    "image": "images/projects/budget-app.svg"
+  }
+]
