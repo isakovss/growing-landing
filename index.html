@@ -7,7 +7,7 @@
     <link rel="icon" href="data:,">
     <title>Growing Landing — портфолио</title>
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/script.js" defer></script>
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
 <header class="header" id="top">
@@ -17,7 +17,7 @@
         <label class="burger" for="nav-toggle"
                aria-label="Открыть или закрыть меню"><span></span><span></span><span></span></label>
         <nav class="nav" aria-label="Основная навигация">
-            <a href="about.html">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a>
+            <a href="about.html">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#blog">Blog</a><a href="#contact">Контакты</a>
         </nav>
         <button class="theme-toggle" type="button" id="theme-toggle"
                 aria-label="Включить тёмную тему" aria-pressed="false">☾</button>
@@ -98,7 +98,11 @@
             <div class="section-heading">
                 <div><p class="section-label">02 / Чем занимаюсь</p>
                     <h2>Что я могу <em>создать.</em></h2></div></div>
+        <p id="services-status" role="status">Загрузка…</p>
+        <button type="button" class="button button-outline local-retry" id="services-retry" hidden>Повторить</button>
+        <div id="services-content" hidden>
             <div class="cards" id="services-list"></div>
+        </div>
         </div>
     </section>
 
@@ -106,9 +110,11 @@
         <div class="section-heading">
             <div><p class="section-label">03 / Портфолио</p>
                 <h2>Мои <em>проекты.</em></h2></div>
-            <p class="section-intro">Карточки создаются из массива <code>projects</code> в JavaScript. Поиск, категория,
+            <p class="section-intro">Проекты загружаются из <code>projects.json</code>. Поиск, категория,
                 технология и сортировка работают вместе.</p></div>
-        <!-- ЛР12: карточек в HTML нет, их создаёт createProjectCard() из массива projects в js/script.js. -->
+        <p id="projects-status" role="status">Загрузка…</p>
+        <button type="button" class="button button-outline local-retry" id="projects-retry" hidden>Повторить</button>
+        <div id="projects-content" hidden>
         <!-- ЛР13, задание 2: поле поиска и кнопка очистки. -->
         <div class="project-search">
             <label class="search-label" for="project-search">Поиск по проектам</label>
@@ -154,6 +160,7 @@
             <p>Нет проектов под этот запрос, категорию и технологию. Очистите поиск или выберите «Все».</p>
         </div>
         <button type="button" class="button button-outline show-more" id="show-more">Показать ещё <span>↓</span></button>
+        </div>
     </section>
 
     <section class="section section-soft" id="statistics">
@@ -202,14 +209,16 @@
     </section>
 
 
-    <!-- ЛР11: отзывы берутся из массива reviews в js/script.js и переключаются кнопками. -->
     <section class="section section-soft" id="reviews">
         <div class="container">
             <div class="section-heading">
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
-                <p class="section-intro">Учебные (вымышленные) отзывы. Меняются сами каждые 5 секунд, при наведении - пауза.</p></div>
+                <p class="section-intro">Учебные (вымышленные) отзывы. Меняются сами каждые 3 секунды, при наведении - пауза.</p></div>
             <!-- ЛР14, задание 10: при наведении на .reviews-slider автопрокрутка останавливается -->
+        <p id="reviews-status" role="status">Загрузка…</p>
+        <button type="button" class="button button-outline local-retry" id="reviews-retry" hidden>Повторить</button>
+        <div id="reviews-content" hidden>
             <div class="reviews-slider">
             <div class="review-card" id="review-card">
                 <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
@@ -229,12 +238,26 @@
             </div>
             </div>
         </div>
+        </div>
     </section>
 
-    <!-- Лекция №12: функции, параметры и return. Кнопку обрабатывает greetVisitor() в js/script.js. -->
+    <section class="section container" id="blog">
+        <div class="section-heading">
+            <div><p class="section-label">07 / Blog</p>
+                <h2>Лента <em>публикаций.</em></h2></div>
+            <div class="blog-tools">
+                <input id="blog-search" type="search" aria-label="Поиск по заголовку" placeholder="Поиск по заголовку">
+                <select id="blog-author" aria-label="Автор"><option value="">Все авторы</option></select>
+            </div>
+        </div>
+        <p id="blog-status" role="status">Загрузка публикаций…</p>
+        <button class="button button-outline" id="blog-retry" type="button" hidden>Повторить</button>
+        <div id="blog-list"></div>
+        <button class="button button-outline show-more" id="blog-more" type="button" hidden>Показать ещё ↓</button>
+    </section>
     <section class="section container greeting-section" id="greeting-section">
         <div class="greeting-card">
-            <div><p class="section-label">07 / Приветствие</p>
+            <div><p class="section-label">08 / Приветствие</p>
                 <h2>Давайте <em>знакомиться.</em></h2>
                 <p id="greeting-message" aria-live="polite">Привет, будущий разработчик! 👋</p></div>
             <div class="greeting-input"><label for="visitor-name">Как вас зовут?</label>
@@ -248,7 +271,7 @@
 
     <section class="section contact-section" id="contact">
         <div class="container contact-grid">
-            <div><p class="section-label">08 / Контакты</p>
+            <div><p class="section-label">09 / Контакты</p>
                 <h2>Есть идея?<br><em>Давайте обсудим.</em></h2>
                 <p>Оставьте заявку: выберите услугу и опишите задачу. Форма проверяет данные в браузере и
                     ничего не отправляет на сервер (учебный проект).</p><a href="mailto:hello@example.com"
