@@ -246,6 +246,7 @@ searchInput.addEventListener("input", () => {
 
 export function setProjects(items) {
     projects = items;
+    document.querySelector("#stat-projects").textContent = projects.length;
     limit = 4;
     updateProjects();
 }

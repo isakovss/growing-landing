@@ -3,7 +3,6 @@ export function initProfile() {
         name: "Максат",
         position: "Frontend Developer",
         age: 19,
-        projectCount: 2,
         monthsLearning: 4,
         isAvailable: true
     };
@@ -13,7 +12,6 @@ export function initProfile() {
         city: "Бишкек"
     };
     developer.position = "JavaScript Developer";
-    developer.projectCount = developer.projectCount + 1;
     const nameElement = document.querySelector("#developer-name");
     nameElement.textContent = developer.name;
 
@@ -23,7 +21,6 @@ export function initProfile() {
     document.querySelector("#developer-city").textContent = "Город: " + developer.contacts.city;
     document.querySelector("#developer-email").textContent = "Email: " + developer.contacts.email;
 
-    document.querySelector("#stat-projects").textContent = developer.projectCount;
     document.querySelector("#stat-experience").textContent = developer.monthsLearning;
 
     const availabilityElement = document.querySelector("#developer-availability");
