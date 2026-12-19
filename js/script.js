@@ -1219,7 +1219,7 @@ const slider = document.querySelector(".reviews-slider"); // slider = «блок
 let intervalId = null; // intervalId = «номер таймера»; null - таймер не запущен
 function startSlider() {
     if (intervalId !== null) return; // уже идёт - второй интервал не создаём
-    intervalId = setInterval(nextSlide, 5000); // передаём саму функцию, без скобок
+    intervalId = setInterval(nextSlide, 3000); // передаём саму функцию, без скобок
     console.log("ЛР14 Задание 10: слайдер запущен, intervalId =", intervalId);
 }
 function stopSlider() {
